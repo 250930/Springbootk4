@@ -25,7 +25,11 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource(){
         CorsConfiguration config=new CorsConfiguration();
         //Live Server (VS Code) u otro servidor local en cualquier puerto: localhost / 127.0.0.1
-        config.setAllowedOriginPatterns(List.of("http://localhost:*", "http://127.0.0.1:*"));
+        config.setAllowedOriginPatterns(List.of(
+                "http://localhost:*", "http://127.0.0.1:*",
+                //Frontend desplegado (Railway, Netlify, Vercel o GitHub Pages)
+                "https://*.up.railway.app", "https://*.netlify.app",
+                "https://*.vercel.app", "https://*.github.io"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
