@@ -47,9 +47,10 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handlerGenericErrors(Exception ex){
+        ex.printStackTrace(); // TEMPORAL: muestra el error completo en los logs
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
                 new ErrorResponse(LocalDateTime.now(), HttpStatus.INTERNAL_SERVER_ERROR.value(),
-                        "Error interno del servidor",
+                        ex.toString(), // TEMPORAL: muestra el error real en la respuesta
                         "INTERNAL_SERVER_ERROR")
         );
     }
